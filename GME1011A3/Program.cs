@@ -1,20 +1,32 @@
 ﻿using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 namespace GME1011A3
 {
     internal class Program
     {
+
         static void Main(string[] args)
         {
-
             //Epic battle goes here :)
             Random rng = new Random();
 
-            Fighter hero = new Fighter(100, "Aaron", 5); //TODO: Get these arguments from the user - health, name, strength
+            Console.Write("what is youre Hero's health: ");
+            int heroHealth = int.Parse(Console.ReadLine());
+
+            Console.Write("what is your Hero's name: ");
+            string heroName = Console.ReadLine();
+
+            Console.Write("what is your Hero's Strength: ");
+            int heroStrength = int.Parse(Console.ReadLine());
+
+
+            Fighter hero = new Fighter(heroHealth, heroName, heroStrength); //TODO: Get these arguments from the user - health, name, strength
             Console.WriteLine("Here is our heroic hero: " + hero + "\n\n");
 
-
-            int numBaddies = 5; //TODO: Get number of baddies from the user
+            //Console.write 
+            Console.Write("how many baddies are you fighting: ");
+            int numBaddies = int.Parse(Console.ReadLine()); //TODO: Get number of baddies from the user
             int numAliveBaddies = numBaddies;
 
 
