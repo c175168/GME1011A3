@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using HeroInheritance;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
 namespace GME1011A3
@@ -46,13 +47,17 @@ namespace GME1011A3
                 //being a skellie. A skellie should have random health between 25 and 30, and 0 armour (remember
                 //skellie armour is 0 anyway)
 
-                if(rng.Next(1, 101) <= 50)
+                if(rng.Next(1, 101) <= 33)
                 {
-                baddies.Add(new Goblin(rng.Next(30, 35), rng.Next(1, 5), rng.Next(1, 10)));
+                    baddies.Add(new Goblin(rng.Next(30, 35), rng.Next(1, 5), rng.Next(1, 10)));
+                }
+                else if (rng.Next(1, 101) <= 34 && rng.Next(1, 101) >= 66)
+                {
+                    baddies.Add(new Skellie(rng.Next(25, 31), 0));
                 }
                 else
                 {
-                    baddies.Add(new Skellie(rng.Next(25, 31), 0));
+                    baddies.Add(new zombieCat(rng.Next(35, 40), 5));
                 }
             
             
@@ -142,6 +147,11 @@ namespace GME1011A3
                             int goblinDamage = goblin.GoblinBite();  //how much damage?
                             Console.WriteLine("Enemy #" + (indexOfEnemy + 1) + " deals " + goblinDamage + " damage!");
                             hero.TakeDamage(goblinDamage); //hero takes damage
+                        }
+                        else if (baddies[indexOfEnemy] is zombieCat zombieCat)
+                        {
+                            int zombieCatDamage = zombieCat.CatScratch();
+                            Console.WriteLine("Enemy #" + (indexOfEnemy + 1) + " deals " + zombieCatDamage + " damage!");
                         }
                     }
                     else
