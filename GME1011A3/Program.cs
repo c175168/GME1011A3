@@ -19,7 +19,10 @@ namespace GME1011A3
 
             Console.Write("what is your Hero's Strength: ");
             int heroStrength = int.Parse(Console.ReadLine());
-
+            if (heroStrength < 0 || heroStrength > 10)
+            {
+                heroStrength = 5;
+            }
 
             Fighter hero = new Fighter(heroHealth, heroName, heroStrength); //TODO: Get these arguments from the user - health, name, strength
             Console.WriteLine("Here is our heroic hero: " + hero + "\n\n");
@@ -80,13 +83,14 @@ namespace GME1011A3
 
                 Console.WriteLine(hero.GetName() + " is attacking enemy #" + (indexOfEnemy+1) + " of " + numBaddies + ". Eek, it's a " + baddies[indexOfEnemy].GetType().Name);
 
-                if (rng.Next(1, 101) >= 33)
+                if (rng.Next(1, 101) <= 33)
                 {
-                    if (heroStrength < 0)
+                    if (heroStrength > 0)
                     {
-                        int heroBerserkDamage = hero.Berserk();
-                        Console.WriteLine("hero deals " + heroBerserkDamage + " berserk damage.");
-                        baddies[indexOfEnemy].TakeDamage(heroBerserkDamage);
+                        int heroDamage = hero.Berserk();
+                        Console.WriteLine("hero deals " + heroDamage + " berserk damage.");
+                        baddies[indexOfEnemy].TakeDamage(heroDamage);
+                        heroStrength --;
                     }
                     else
                     {
@@ -125,12 +129,27 @@ namespace GME1011A3
                 }
                 else //baddie survived, now attacks the hero
                 {
-                    int baddieDamage = baddies[indexOfEnemy].DealDamage();  //how much damage?
-                    Console.WriteLine("Enemy #" + (indexOfEnemy + 1) + " deals " + baddieDamage + " damage!");
-                    hero.TakeDamage(baddieDamage); //hero takes damage
-
-
-
+                    if (rng.Next(1, 101) < 33)
+                    {
+                        if (baddies[indexOfEnemy] is Skellie skellie)
+                        {
+                        int skellieDamage = skellie.SkellieRattle();  //how much damage?
+                        Console.WriteLine("Enemy #" + (indexOfEnemy + 1) + " deals " + skellieDamage + " damage!");
+                        hero.TakeDamage(skellieDamage); //hero takes damage
+                        }
+                        else if (baddies[indexOfEnemy] is Goblin goblin)
+                        {
+                            int goblinDamage = goblin.GoblinBite();  //how much damage?
+                            Console.WriteLine("Enemy #" + (indexOfEnemy + 1) + " deals " + goblinDamage + " damage!");
+                            hero.TakeDamage(goblinDamage); //hero takes damage
+                        }
+                    }
+                    else
+                    {
+                        int baddieDamage = baddies[indexOfEnemy].DealDamage();  //how much damage?
+                        Console.WriteLine("Enemy #" + (indexOfEnemy + 1) + " deals " + baddieDamage + " damage!");
+                        hero.TakeDamage(baddieDamage); //hero takes damage
+                    }
 
                     //TODO: The baddie doesn't ever use their special attack - but they should. Change the above to 
                     //have a 33% chance that the baddie uses their special, and 67% that they use their regular attack.
