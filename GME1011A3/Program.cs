@@ -77,13 +77,33 @@ namespace GME1011A3
                 }
 
                 //hero deals damage first
+
                 Console.WriteLine(hero.GetName() + " is attacking enemy #" + (indexOfEnemy+1) + " of " + numBaddies + ". Eek, it's a " + baddies[indexOfEnemy].GetType().Name);
-                int heroDamage = hero.DealDamage();  //how much damage?
-                Console.WriteLine("Hero deals " + heroDamage + " heroic damage."); 
-                baddies[indexOfEnemy].TakeDamage(heroDamage); //baddie takes the damage
 
-
-
+                if (rng.Next(1, 101) >= 33)
+                {
+                    if (heroStrength < 0)
+                    {
+                        int heroBerserkDamage = hero.Berserk();
+                        Console.WriteLine("hero deals " + heroBerserkDamage + " berserk damage.");
+                        baddies[indexOfEnemy].TakeDamage(heroBerserkDamage);
+                    }
+                    else
+                    {
+                        int heroDamage = hero.DealDamage();  //how much damage?
+                        Console.WriteLine("Hero tried to Berserk but is too tired.");
+                        Console.WriteLine("Hero deals " + heroDamage + " heroic damage.");
+                        baddies[indexOfEnemy].TakeDamage(heroDamage); //baddie takes the damage
+                    }
+                }
+                else
+                {
+                    int heroDamage = hero.DealDamage();  //how much damage?
+                    Console.WriteLine("Hero deals " + heroDamage + " heroic damage.");
+                    baddies[indexOfEnemy].TakeDamage(heroDamage); //baddie takes the damage
+                }
+                
+                
 
                 //TODO: The hero doesn't ever use their special attack - but they should. Change the above to 
                 //have a 33% chance that the hero uses their special, and 67% that they use their regular attack.
@@ -101,12 +121,12 @@ namespace GME1011A3
                 if (baddies[indexOfEnemy].isDead())
                 {
                     numAliveBaddies--; //one less baddie to worry about.
-                    Console.WriteLine("Enemy #" + (indexOfEnemy+1) + " has been dispatched to void.");
+                    Console.WriteLine("Enemy #" + (indexOfEnemy + 1) + " has been dispatched to void.");
                 }
                 else //baddie survived, now attacks the hero
                 {
                     int baddieDamage = baddies[indexOfEnemy].DealDamage();  //how much damage?
-                    Console.WriteLine("Enemy #" + (indexOfEnemy+1) + " deals " + baddieDamage + " damage!");
+                    Console.WriteLine("Enemy #" + (indexOfEnemy + 1) + " deals " + baddieDamage + " damage!");
                     hero.TakeDamage(baddieDamage); //hero takes damage
 
 
@@ -114,7 +134,7 @@ namespace GME1011A3
 
                     //TODO: The baddie doesn't ever use their special attack - but they should. Change the above to 
                     //have a 33% chance that the baddie uses their special, and 67% that they use their regular attack.
-                    
+
 
 
 
